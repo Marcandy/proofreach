@@ -15,7 +15,7 @@ for(const r of rows){
 }
 const script=fs.readFileSync('ProofReach.html','utf8').split('<script>')[1].split('</script>')[0]
 const elements={}
-function make(){return {append(){},replaceChildren(){},value:''}}
+function make(){return {dataset:{},reset(){},append(){},replaceChildren(){},value:''}}
 const document={createElement:make,getElementById:id=>elements[id]??=make()}
 require('node:vm').runInNewContext(script,{document})
 assert.equal(elements.status.textContent,'In review')

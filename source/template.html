@@ -16,6 +16,12 @@ blockquote{border-color:#df7a52;color:#38312e}
 .held{background:#ffe4e8;color:#89203d}
 .decision-key span:first-child::before{background:#ad2c4c}
 article:has(#status.held) .rule-review{background:#fff1f4;border-color:#e9b5c2;color:#83203c}
+#website summary{cursor:pointer}
+#website p{margin:4px 0;overflow-wrap:anywhere}
+#website hr{border:0;border-top:1px solid #e7cfb5;margin:12px 0}
+#website input{display:block;width:100%;padding:8px;margin:4px 0 10px;border:1px solid #7e9b84;border-radius:7px;font:inherit}
+#agreement{display:block;margin-top:5px}
+#agreement[data-conflict=true]{color:#89203d}
 </style>
 <header><div><b><span>◈</span> ProofReach</b><small>Corgi &nbsp; / &nbsp; Startup insurance &nbsp; · &nbsp; Demo</small></div></header>
 <main><div class="row"><div><p class="eyebrow">Evidence → Draft → Decision</p><h1>Outreach review</h1></div><button id="export">Export decisions ↓</button></div>
@@ -27,8 +33,20 @@ article:has(#status.held) .rule-review{background:#fff1f4;border-color:#e9b5c2;c
 <div class="row"><small id="source"></small><strong id="mode"></strong></div>
 <h2 id="company" style="margin-top:18px"></h2><p id="location"></p>
 <div class="facts"><div class="funding"><small>Funding</small><b id="amount"></b></div><div><small>Round</small><b id="stage"></b></div><div><small>Announced</small><b id="date"></b></div></div>
-<small>Source excerpt · saved evidence</small><blockquote id="excerpt"></blockquote><a id="link" target="_blank" rel="noopener noreferrer"></a>
-<div class="box" id="website" hidden><small>Micro · Tavily Extract</small><p id="siteStatus" aria-live="polite"></p><details><summary style="cursor:pointer">Check website identity</summary><p>Paste a single-page Tavily Extract response. This local check compares the domain and company name only. It cannot verify funding or change approval.</p><textarea id="siteInput" aria-label="Tavily Extract JSON" placeholder='{"results":[…]}'></textarea><button id="siteCheck">Check name and domain</button></details></div>
+<small>Funding announcement · saved excerpt</small><blockquote id="excerpt"></blockquote><a id="link" target="_blank" rel="noopener noreferrer"></a>
+<div class="box" id="website" hidden><small>Company website · Micro / Tavily Extract</small><p id="siteStatus" aria-live="polite"></p><details><summary style="cursor:pointer">Check website identity</summary><p>Paste a single-page Tavily Extract response. This local check compares the domain and company name only. It cannot verify funding or change approval.</p><textarea id="siteInput" aria-label="Tavily Extract JSON" placeholder='{"results":[…]}'></textarea><button id="siteCheck">Check name and domain</button></details>
+<hr><small>Company enrichment</small>
+<p id="profileStatus" aria-live="polite"></p>
+<details><summary>Compare a saved company profile</summary>
+<p>Enter the name and domain from a saved Micro enrichment result. This local comparison cannot authenticate the source.</p>
+<form id="profileForm" autocomplete="off">
+<label for="profileName">Company name</label><input id="profileName" required maxlength="120">
+<label for="profileDomain">Domain only</label><input id="profileDomain" required maxlength="253" spellcheck="false">
+<button>Compare identity</button> <button type="button" id="clearProfile">Clear</button>
+</form></details>
+<hr><small>Evidence agreement</small>
+<strong id="agreement" aria-live="polite"></strong>
+<p>Compares name and domain with the prospect record. Funding and approval still depend on the announcement and draft review.</p></div>
 <div class="box"><small>Why reach out?</small><p id="note"></p></div>
 <p class="caution">Funding alone cannot establish a coverage gap. Ask an open question.</p></div></article>
 <article aria-labelledby="draft-title"><div class="panel-head"><p class="eyebrow">02 / Review &amp; decision</p><div class="row" style="margin-top:8px"><h2 id="draft-title">Email draft</h2><strong id="status" aria-live="polite"></strong></div></div>
@@ -73,26 +91,79 @@ function websiteCheck(r,payload){
  if(!Array.isArray(list)||list.length!==1)throw Error('Expected one extracted page.')
  const page=list[0], url=new URL(page.url)
  const host=x=>x.toLowerCase().replace(/^www\./,'')
- if(url.protocol!=='https:'||url.username||url.password||url.port||host(url.hostname)!==host(r.domain))
-   throw Error('Domain mismatch. Check the issuer website.')
+ if(url.protocol!=='https:'||url.username||url.password||url.port)
+   throw Error('Expected a public HTTPS website URL.')
+ if(host(url.hostname)!==host(r.domain))
+   throw Object.assign(Error('Domain mismatch. Check the issuer website.'),{conflict:typeof page.raw_content==='string'&&!!page.raw_content.trim()})
  const text=[page.title,page.raw_content].filter(x=>typeof x==='string').join(' ')
  const words=x=>x.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join(' ')
  if(!page.raw_content?.trim()||!words(r.company)||!(' '+words(text)+' ').includes(' '+words(r.company)+' '))
    throw Error('Company name missing from the extracted page.')
  return 'Name and domain match · '+r.company+' on '+url.hostname
 }
+// Identity belongs to the prospect, independent of draft revision.
+const comparisons=new Map()
 function showWebsite(r){
+ const key=JSON.stringify([r.company,r.domain,r.url])
+ if(!comparisons.has(key))comparisons.set(key,{})
+ const evidence=comparisons.get(key)
+ const domain=s=>s.trim().toLowerCase().replace(/^www\./,'').replace(/\.$/,'')
+ const name=s=>s.trim().toLowerCase().replace(/\s+/g,' ')
+ const form=el('profileForm')
+ function display(){
+   const profile=evidence.profile
+   put('profileStatus',profile?profile.label:'No enrichment loaded.')
+   const conflicts=[evidence.site==='conflict'?'website domain':'',profile?.difference].filter(Boolean)
+   const matches=[evidence.site==='match'?'website':'',profile&&!profile.difference?'enrichment':''].filter(Boolean)
+   el('agreement').dataset.conflict=String(!!conflicts.length)
+   put('agreement',conflicts.length?'Identity conflict · '+conflicts.join(' and '):
+     matches.length?'Identity match · '+matches.join(' and '):'No comparable identity evidence yet.')
+ }
+ form.reset()
+ form.onsubmit=event=>{
+   event.preventDefault()
+   const company=el('profileName').value.trim(),host=domain(el('profileDomain').value)
+   if(!company||!/^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(host)){
+     display()
+     put('profileStatus',el('profileStatus').textContent+' Enter a company name and a valid bare domain.')
+     return
+   }
+   const fields=[]
+   if(name(company)!==name(r.company))fields.push('name')
+   if(host!==domain(r.domain))fields.push('domain')
+   evidence.profile={label:'Manually entered · '+company+' · '+host,
+     difference:fields.length?'enrichment '+fields.join(' and '):''}
+   form.reset()
+   display()
+ }
+ el('clearProfile').onclick=()=>{delete evidence.profile;form.reset();display()}
+ r.siteCheck=evidence.summary
  el('website').hidden=!r.micro
  if(r.micro&&r.company==='Formal'&&r.domain==='formal.ai'&&!r.siteCheck){
    r.siteCheck=websiteCheck(r,{results:[{url:'https://formal.ai',title:'Formal - Network security for the agentic era',raw_content:'Control every byte that leaves your sandboxes'}]})+' · Saved homepage, Dec 12, 2026'
  }
+ if(!evidence.summary&&r.siteCheck){
+   evidence.summary=r.siteCheck
+   evidence.site='match'
+ }
+ display()
  el('siteInput').value=''
  put('siteStatus',r.siteCheck||'No website check loaded.')
  el('siteCheck').onclick=()=>{
-   try{r.siteCheck=websiteCheck(r,JSON.parse(el('siteInput').value))}
-   catch(err){r.siteCheck='Unverified · '+(err instanceof SyntaxError?'Paste valid Tavily JSON.':err.message)}
+   evidence.site='unknown'
+   try{
+     const payload=JSON.parse(el('siteInput').value)
+     r.siteCheck=websiteCheck(r,payload)
+     evidence.site='match'
+   }
+   catch(err){
+     if(err.conflict)evidence.site='conflict'
+     r.siteCheck='Unverified · '+(err instanceof SyntaxError?'Paste valid Tavily JSON.':err.message)
+   }
    el('siteInput').value=''
+   evidence.summary=r.siteCheck
    put('siteStatus',r.siteCheck)
+   display()
  }
 }
 if(typeof module!=='undefined')module.exports=websiteCheck

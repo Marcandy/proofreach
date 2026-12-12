@@ -41,3 +41,5 @@ The local app uses the saved showcase when no private run exists. AI writing and
 ## Optional second Micro tool
 
 Use [Tavily Extract web pages](https://www.trymicro.io/app/tools/dir_62225cafb39741300085bd60) on the issuer’s homepage. From source/ run `sh run website` with Micro MCP configured, or use a saved response. A new lookup requires separate approval and is capped at $0.01. Paste the single-page JSON response into **Check website identity** on the selected prospect. Only the comparison summary enters the local export. This checks the supplied domain and company name, without authenticating the JSON or validating the funding claim.
+
+For an optional enrichment comparison, enter a saved company name and domain in the evidence panel. Identity conflicts are advisory. The funding and draft checks still govern approval. Run `node source/test_evidence.cjs` from the repository root to check the demo.

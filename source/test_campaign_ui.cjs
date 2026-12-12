@@ -14,7 +14,7 @@ async function run() {
   let download, blob, request, response, confirmations = 0
   function make(tag) {
     return {
-      tag, value:'', textContent:'', children:[], disabled:false,
+      tag, dataset:{},reset(){},value:'', textContent:'', children:[], disabled:false,
       append(...nodes) { this.children.push(...nodes) },
       replaceChildren(...nodes) { this.children = nodes },
       getAttribute(key) { return this[key] },

@@ -39,7 +39,7 @@ class Pipeline(unittest.TestCase):
                 html=dest.read_text()
                 self.assertNotIn('<script>bad()',html)
                 code=html.split('<script>')[1].split('</script>')[0]
-                js="""const els={};function m(){return {replaceChildren(){},append(){}}}
+                js="""const els={};function m(){return {dataset:{},reset(){},replaceChildren(){},append(){}}}
                 const document={getElementById:id=>els[id]??=m(),createElement:m}
                 const assert=require('assert').strict
                 require('vm').runInNewContext(require('fs').readFileSync(0,'utf8'),{document,URL})
