@@ -46,7 +46,7 @@ async function run() {
   }
   vm.runInNewContext(script.split('</script>')[0], {
     document, FormData, Blob,
-    URL:{createObjectURL(b){blob=b; return 'blob:local'}, revokeObjectURL(){}},
+    URL:class extends URL {static createObjectURL(b){blob=b; return 'blob:local'} static revokeObjectURL(){}},
     confirm(){ confirmations++; return true },
     setTimeout:fn=>fn(), setInterval(){}, clearInterval(){},
     async fetch(url,opts) {

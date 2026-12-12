@@ -42,7 +42,7 @@ class Pipeline(unittest.TestCase):
                 js="""const els={};function m(){return {replaceChildren(){},append(){}}}
                 const document={getElementById:id=>els[id]??=m(),createElement:m}
                 const assert=require('assert').strict
-                require('vm').runInNewContext(require('fs').readFileSync(0,'utf8'),{document})
+                require('vm').runInNewContext(require('fs').readFileSync(0,'utf8'),{document,URL})
                 assert.equal(els.approve.disabled,process.argv[1]==='hold')
                 els.wrong.onclick();assert(els.approve.disabled);assert(els.line.value.includes('$350 million'))
                 els.restore.onclick();assert.equal(els.approve.disabled,process.argv[1]==='hold')
