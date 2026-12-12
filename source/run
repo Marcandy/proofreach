@@ -32,6 +32,7 @@ case "${1:-check}" in
     codex -c "$server" -c "$approval" mcp get micro
     echo "Local check only. Authorize with ./run login then verify with ./run discover."
     ;;
+  website) exec codex --model "$model" -c "$effort" -c "$server" -c "$approval" --sandbox read-only "$(cat EXTRACT.md)" ;;
   search|review)
     mkdir -p local
     if [ "$1" = search ] && [ ! -f local/exa.json ]; then
@@ -46,5 +47,5 @@ case "${1:-check}" in
     ;;
   login) exec codex -c "$server" -c "$approval" mcp login micro ;;
   discover) exec codex --model "$model" -c "$effort" -c "$server" -c "$approval" --sandbox read-only "$(cat DISCOVER.md)" ;;
-  *) echo "Usage: ./run [app|search|review|demo|test|ai|check|login|discover]" >&2; exit 2 ;;
+  *) echo "Usage: ./run [app|website|search|review|demo|test|ai|check|login|discover]" >&2; exit 2 ;;
 esac

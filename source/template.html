@@ -28,6 +28,7 @@ article:has(#status.held) .rule-review{background:#fff1f4;border-color:#e9b5c2;c
 <h2 id="company" style="margin-top:18px"></h2><p id="location"></p>
 <div class="facts"><div class="funding"><small>Funding</small><b id="amount"></b></div><div><small>Round</small><b id="stage"></b></div><div><small>Announced</small><b id="date"></b></div></div>
 <small>Source excerpt · saved evidence</small><blockquote id="excerpt"></blockquote><a id="link" target="_blank" rel="noopener noreferrer"></a>
+<div class="box" id="website" hidden><small>Micro · Tavily Extract</small><p id="siteStatus" aria-live="polite"></p><details><summary style="cursor:pointer">Check website identity</summary><p>Paste a single-page Tavily Extract response. This local check compares the domain and company name only. It cannot verify funding or change approval.</p><textarea id="siteInput" aria-label="Tavily Extract JSON" placeholder='{"results":[…]}'></textarea><button id="siteCheck">Check name and domain</button></details></div>
 <div class="box"><small>Why reach out?</small><p id="note"></p></div>
 <p class="caution">Funding alone cannot establish a coverage gap. Ask an open question.</p></div></article>
 <article aria-labelledby="draft-title"><div class="panel-head"><p class="eyebrow">02 / Review &amp; decision</p><div class="row" style="margin-top:8px"><h2 id="draft-title">Email draft</h2><strong id="status" aria-live="polite"></strong></div></div>
@@ -66,8 +67,39 @@ function update(){
  put('reason',why?'Hold · '+why:'✓ Opening matches reviewed evidence '+rows[i].id+'.')
  el('approve').disabled=!!why||status(i)==='Approved'
 }
+// A website can support identity only. Never override the funding verdict.
+function websiteCheck(r,payload){
+ const list=payload?.results
+ if(!Array.isArray(list)||list.length!==1)throw Error('Expected one extracted page.')
+ const page=list[0], url=new URL(page.url)
+ const host=x=>x.toLowerCase().replace(/^www\./,'')
+ if(url.protocol!=='https:'||url.username||url.password||url.port||host(url.hostname)!==host(r.domain))
+   throw Error('Domain mismatch. Check the issuer website.')
+ const text=[page.title,page.raw_content].filter(x=>typeof x==='string').join(' ')
+ const words=x=>x.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join(' ')
+ if(!page.raw_content?.trim()||!words(r.company)||!(' '+words(text)+' ').includes(' '+words(r.company)+' '))
+   throw Error('Company name missing from the extracted page.')
+ return 'Name and domain match · '+r.company+' on '+url.hostname
+}
+function showWebsite(r){
+ el('website').hidden=!r.micro
+ if(r.micro&&r.company==='Formal'&&r.domain==='formal.ai'&&!r.siteCheck){
+   r.siteCheck=websiteCheck(r,{results:[{url:'https://formal.ai',title:'Formal - Network security for the agentic era',raw_content:'Control every byte that leaves your sandboxes'}]})+' · Saved homepage, Dec 12, 2026'
+ }
+ el('siteInput').value=''
+ put('siteStatus',r.siteCheck||'No website check loaded.')
+ el('siteCheck').onclick=()=>{
+   try{r.siteCheck=websiteCheck(r,JSON.parse(el('siteInput').value))}
+   catch(err){r.siteCheck='Unverified · '+(err instanceof SyntaxError?'Paste valid Tavily JSON.':err.message)}
+   el('siteInput').value=''
+   put('siteStatus',r.siteCheck)
+ }
+}
+if(typeof module!=='undefined')module.exports=websiteCheck
+
 function render(){
  const r=rows[i]
+ showWebsite(r)
  for(const k of ['company','amount','stage','question','excerpt','note'])put(k,r[k])
  put('location',r.location+' · '+r.domain);put('who',r.company);put('date',friendly(r.date));put('source','Evidence / '+r.id)
  put('mode',r.micro?'Micro · Exa':r.mock?'Synthetic':'Public replay')
