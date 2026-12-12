@@ -1,0 +1,12 @@
+<form id="campaign">
+<div class="row"><h3>Campaign settings</h3><button type="button" id="preset">Reset to Corgi</button></div>
+<div class="fields">
+<label>Seller<input id="seller" name="seller" value="Corgi" required maxlength="60"></label>
+<label>What you sell<input name="offering" value="insurance for startups" required maxlength="120"></label>
+<label>Target companies<input name="target" value="US startups" required maxlength="150"></label>
+<label>Funding stage<select name="stage"><option value="any">Seed + Series A</option><option value="seed">Seed only</option><option value="Series A">Series A only</option></select></label>
+<label>Research mode<select id="modeSelect" name="mode"><option value="saved">Saved results</option><option value="write">AI drafts · saved evidence</option><option value="web">New web search · AI drafts</option></select></label>
+<button class="primary">Find prospects →</button>
+</div>
+<div class="row"><p id="progress" aria-live="polite">Ready · Saved results use no credits.</p><small id="counts"></small></div>
+</form>

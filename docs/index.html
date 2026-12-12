@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProofReach • Corgi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:#183b35;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#123d34;color:white;border-bottom:4px solid #c8ed9d}header>div,main{max-width:1440px;margin:auto;padding:20px 36px}header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header b{font-size:26px;letter-spacing:-1px}header b span{color:#c8ed9d}header small{color:#d5e6de}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,3vw,44px);line-height:1.15;letter-spacing:-1.5px}h2{font-size:26px;letter-spacing:-.6px}h3{font-size:16px}main{padding-top:30px}small,label,.eyebrow{font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:1.2px}p{color:#52665e}.intro{margin-top:10px}.eyebrow{color:#536c61;margin-bottom:8px}.grid,nav{display:grid;gap:20px;margin:22px 0}nav{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}article{background:#fff;border:1px solid #d2ddd4;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #183b3505}.panel-head{padding:18px 24px;border-bottom:1px solid #dce4dc;background:#fafbf8}.panel-head .eyebrow{margin:0}.panel-body{padding:24px}button{cursor:pointer;background:white;border:1px solid #a7bdb0;padding:11px 16px;border-radius:8px;font:inherit;font-weight:650;color:inherit;min-height:46px}button:hover{background:#edf5e8;border-color:#527b61}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #3975c8;outline-offset:4px}button:disabled{background:#e4e9e3;color:#63726a;border-color:#d2dad2;cursor:not-allowed}.primary{background:#185d44;color:white;border-color:#185d44}.primary:hover:not(:disabled){background:#104b35}nav button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:12px;padding:18px;font-size:19px;border:1px solid #cdd9cf;border-radius:12px}nav button.active{box-shadow:inset 0 0 0 2px #236547;background:#f5faef}nav em{font-size:14px;font-style:normal;font-weight:450;display:block;color:#52695c;margin-top:5px}strong{display:inline-block;font-size:13px;background:#e4f0db;padding:6px 12px;border-radius:6px;color:#285638;white-space:nowrap}.held{background:#ffe8d8;color:#913e17}#mode{background:#edf1ea;color:#455e50}#status{font-size:19px;padding:9px 15px;border:1px solid currentColor}article:has(#approve:not(:disabled)) #status:not(.held){font-size:0}article:has(#approve:not(:disabled)) #status:not(.held)::after{content:"Ready for review";font-size:19px}.facts{margin:22px 0;border-block:1px solid #dce4d8;padding:19px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px}.facts .funding{grid-column:1/-1}.facts small{color:#5a6b60}.facts b{font-size:21px;display:block;font-variant-numeric:tabular-nums}.facts .funding b{font-size:38px;line-height:1.25;letter-spacing:-1px;color:#164d38}blockquote{margin:12px 0 16px;border-left:4px solid #85aa65;padding:2px 0 2px 18px;font:21px/1.5 Georgia,serif;color:#234537;overflow-wrap:anywhere}a{color:#225d42;text-underline-offset:4px;font-weight:600;overflow-wrap:anywhere}.box{background:#f1f5ec;padding:17px;border-radius:8px;margin:22px 0 14px}.box p{margin-top:6px;color:#3b5745}.caution{font-size:14px;line-height:1.55}.letter{margin:0 0 16px;border:1px solid #d0dcd1;border-radius:10px;padding:20px;color:#293f32;line-height:1.7;font-size:17px}.letter label{display:block;margin-top:16px;color:#526b59}textarea{display:block;width:100%;resize:vertical;min-height:116px;border:1px solid #7e9b84;background:#fbfdf7;padding:13px;border-radius:7px;font:inherit;line-height:1.5;color:inherit;margin:7px 0 16px}#tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}#restore{grid-column:2;grid-row:1;background:#e8f0df;border-color:#7a9867}#wrong{border-color:#b5905d;background:#fff8e9}#over{grid-column:1/-1;font-size:14px;min-height:38px;padding:7px 12px}.edit-note{margin:12px 0 20px;font-size:14px;color:#725022;border-left:3px solid #be9657;padding-left:12px}.reviews{display:grid;gap:12px}.review{padding:16px 18px;border-radius:9px;border:1px solid}.review h3{display:flex;align-items:center;gap:9px;margin-bottom:7px}.review h3 span{font-size:11px;letter-spacing:1px;text-transform:uppercase;border:1px solid currentColor;padding:2px 6px;border-radius:4px}.ai-review{background:#f2f1fa;border-color:#d8d2ec;color:#514575}.ai-review p{color:#514575;font-size:15px}.rule-review{background:#eff6ef;border-color:#cbdcc8;color:#2b583a}#reason{font-size:16px}article:has(#status.held) .rule-review{background:#fff1e6;border-color:#e4bd9a;color:#873b16}article:has(#status.held) .ai-review{border-width:2px}.actions{margin-top:20px;padding-top:18px;border-top:1px solid #dbe3d7}.actions .primary{min-width:210px}footer{font-size:13px;color:#53695b;padding:0 0 20px;line-height:1.6}.decision-key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#52695b;margin-top:14px}.decision-key span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#32724d;margin-right:7px}.decision-key span:first-child::before{background:#b55a22}.decision-key span:last-child::before{background:#163e2b}@media(min-width:1100px){.facts{grid-template-columns:1.2fr .8fr 1.2fr}.facts .funding{grid-column:auto}.facts .funding b{font-size:30px}.facts b{font-size:20px}}@media(max-width:850px){header>div,main{padding:20px}.grid{grid-template-columns:1fr}nav{gap:10px}nav button{flex-direction:column;align-items:start;padding:14px;font-size:16px}.panel-body{padding:20px}}@media(max-width:560px){nav{grid-template-columns:1fr}nav button{flex-direction:row;align-items:center}.panel-head{padding:16px 20px}header small{font-size:10px}.actions{align-items:stretch}.actions button{flex:1}.actions .primary{min-width:0}#tools{grid-template-columns:1fr}#restore{grid-column:1;grid-row:1}#over{grid-column:1}.decision-key{gap:10px}}
+
+/* Warm accents for evidence. Green remains the approval color. */
+body{background:#f8f6f1}
+header{border-color:#ed956d}header b span{color:#ffab85}
+main>.row .eyebrow,.box small,#source{color:#963d26}
+#export{background:#a6442a;color:white;border-color:#a6442a}
+#export:hover{background:#86331e}
+article:first-child .panel-head{background:#ffede3;border-color:#f0cabb}
+#evidence-title,.facts .funding b,a{color:#983e27}
+blockquote{border-color:#df7a52;color:#38312e}
+.box{background:#fff3ea}.box p{color:#56382e}
+.held{background:#ffe4e8;color:#89203d}
+.decision-key span:first-child::before{background:#ad2c4c}
+article:has(#status.held) .rule-review{background:#fff1f4;border-color:#e9b5c2;color:#83203c}
+</style>
+<header><div><b><span>◈</span> ProofReach</b><small>Corgi &nbsp; / &nbsp; Startup insurance &nbsp; · &nbsp; Demo</small></div></header>
+<main><div class="row"><div><p class="eyebrow">Evidence → Draft → Decision</p><h1>Outreach review</h1></div><button id="export">Export decisions ↓</button></div>
+<p class="intro">US startups · Seed and Series A · 60 days ending Dec 12, 2026</p>
+<section style="margin:12px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button id="prior">1 · Original drafts</button><button id="revised">2 · Revised drafts</button><small>Saved Micro / Exa search · $0.007 · 3 prospects</small></section><div class="decision-key" aria-label="Decision guide"><span>Held · resolve the issue</span><span>Ready for review · approval available</span><span>Approved · reviewer decision</span></div>
+<nav id="list" aria-label="Choose a prospect"></nav>
+<div class="grid"><article aria-labelledby="evidence-title">
+<div class="panel-head"><p class="eyebrow" id="evidence-title">01 / Source evidence</p></div><div class="panel-body">
+<div class="row"><small id="source"></small><strong id="mode"></strong></div>
+<h2 id="company" style="margin-top:18px"></h2><p id="location"></p>
+<div class="facts"><div class="funding"><small>Funding</small><b id="amount"></b></div><div><small>Round</small><b id="stage"></b></div><div><small>Announced</small><b id="date"></b></div></div>
+<small>Source excerpt · saved evidence</small><blockquote id="excerpt"></blockquote><a id="link" target="_blank" rel="noopener noreferrer"></a>
+<div class="box"><small>Why reach out?</small><p id="note"></p></div>
+<p class="caution">Funding alone cannot establish a coverage gap. Ask an open question.</p></div></article>
+<article aria-labelledby="draft-title"><div class="panel-head"><p class="eyebrow">02 / Review &amp; decision</p><div class="row" style="margin-top:8px"><h2 id="draft-title">Email draft</h2><strong id="status" aria-live="polite"></strong></div></div>
+<div class="panel-body"><div class="letter">Hi <span id="who"></span> team,<br><label for="line">Editable opening claim</label><textarea id="line" aria-describedby="edit-note"></textarea>Corgi offers insurance for startups. <span id="question"></span><br><br>Best,<br>The Corgi team</div>
+<div id="tools"><button id="wrong">Change amount ×10</button><button id="over">Add unsupported claim</button><button id="restore">↺ Restore</button></div>
+<p class="edit-note" id="edit-note">Edits reset the decision. A changed opening invalidates any AI review of the original draft. Restore returns to the original wording.</p>
+<div class="reviews"><section class="review ai-review" aria-labelledby="ai-title"><h3 id="ai-title"><span>AI</span> Wording review</h3><p id="ai" aria-live="polite"></p></section>
+<section class="review rule-review" aria-labelledby="check-title"><h3 id="check-title"><span>Rules</span> Deterministic check &amp; approval gate</h3><div id="reason" aria-live="polite"></div></section></div>
+<div class="row actions"><button id="reject">Reject</button><button class="primary" id="approve">Approve draft ✓</button></div></div></article></div>
+<footer>Micro / Exa · Saved search results · Reviewed wording only · Decisions stay in this tab until exported. No email is sent.</footer></main>
+<script>
+function friendly(iso){
+ return new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'UTC'})
+}
+function allowed(r){
+ if(r.micro)return [r.opener]
+ return ['Congratulations on announcing your '+r.amount+' '+r.stage+' round.',
+ 'I saw your '+friendly(r.date)+' funding announcement.',
+ 'Congratulations on your '+r.amount+' '+r.stage+' announcement.']
+}
+function check(r,company,asOf,line){
+ if(!r)return 'No matching evidence record.'
+ if(r.block)return r.block
+ if(r.company!==company || !r.excerpt.includes(company))return 'The announcement names a different company.'
+ const days=(Date.parse(asOf)-Date.parse(r.date))/86400000
+ if(!Number.isFinite(days)||days<0||days>=60)return 'Announcement outside the 60-day window.'
+ if(/plan to raise|planning to raise/i.test(r.excerpt))return 'Planned funding does not prove a completed round.'
+ if(!['seed','Series A'].includes(r.stage)||!r.amount||!r.excerpt.includes(r.amount)||!r.excerpt.toLowerCase().includes(r.stage.toLowerCase())||!/(announced|closed|raised|secured|raises)/i.test(r.excerpt))return 'No supported seed or Series A announcement.'
+ if(!r.hq || (!r.micro&&!r.hq.includes(company)) || !r.us)return 'US headquarters not confirmed.'
+ if(!r.url.startsWith('https://')||!r.domain)return 'Source or company domain missing.'
+ if(/insurance|coverage|policy|investor/i.test(line))return 'This announcement cannot establish insurance needs or investor requirements.'
+ if(/closed on/i.test(line))return 'Publication date does not establish the closing date.'
+ if(line.includes('$')&&!line.includes(r.amount))return 'Amount mismatch. Source states '+r.amount+'.'
+ if(!allowed(r).includes(line.trim()))return 'Outside the reviewed wording. Hold for a source check.'
+ return ''
+}
+if(typeof module!=='undefined')module.exports={friendly,allowed,check}
+
+const rows=[{"company": "Formal", "domain": "formal.ai", "date": "2026-12-08", "url": "https://www.prnewswire.com/news-releases/formal-raises-35-million-series-a-led-by-a16z-to-secure-ai-agents-access-to-enterprise-data-302960681.html", "excerpt": "Formal today announced a $35 million Series A funding round", "hq": "Headquartered in San Francisco, Formal", "location": "San Francisco", "amount": "$35 million", "stage": "Series A", "question": "Would you like a short overview of coverage options for startups?", "note": "Formal announced plans to expand its San Francisco headquarters and open a New York office. The release gives no details about insurance.", "id": "M1", "micro": true, "publisher": "www.prnewswire.com", "us": true, "opener": "Congratulations on announcing your $35 million Series A round.", "review": {"id": "M1", "verdict": "queue", "reason": "Formal\u2019s December 8 issuer release confirms formal.ai, San Francisco headquarters and a completed $35 million Series A. All draft clauses are supported and the question assumes no need."}}, {"company": "Zipher", "domain": "zipher.ai", "date": "2026-11-24", "url": "https://www.businesswire.com/news/home/20261124091381/en/Zipher-Raises-%2453M-to-Rebuild-Data-Infrastructure-for-Agents-by-Agents", "excerpt": "\u2026raised $53 million across its seed and Series A rounds", "hq": "Zipher is headquartered in New York", "location": "New York", "amount": "$53 million", "stage": "Combined", "question": "Would you like a short overview of coverage options for startups?", "note": "Hold: $53 million is combined seed and Series A funding; the Series A amount is not separately stated. The November 24 announcement provides a timely funding context.", "id": "M2", "micro": true, "publisher": "www.businesswire.com", "us": true, "opener": "I saw your recent funding announcement.", "block": "Combined seed and Series A amount. Verify the individual round before outreach.", "review": {"id": "M2", "verdict": "hold", "reason": "Zipher reports $53 million across seed and Series A rounds without specifying either round\u2019s exact amount."}}, {"company": "Mount Thor", "domain": "mountthor.com", "date": "2026-11-12", "url": "https://www.businesswire.com/news/home/20261112125652/en/Mount-Thor-Raises-%2445-Million-to-Build-Cloud-Infrastructure-for-Agentic-AI-on-Apple-Hardware", "excerpt": "\u2026raised $45 million in equity capital across Seed and Series A financings", "hq": "Mount Thor is headquartered in San Francisco.", "location": "San Francisco", "amount": "$45 million", "stage": "Combined", "question": "Would you like a short overview of coverage options for startups?", "note": "Hold: $45 million is combined Seed and Series A equity funding; the Series A amount is not separately stated. The November 12 announcement also mentions non-dilutive capital for hardware purchases.", "id": "M3", "micro": true, "publisher": "www.businesswire.com", "us": true, "opener": "I saw your recent funding announcement.", "block": "Combined seed and Series A amount. Verify the individual round before outreach.", "review": {"id": "M3", "verdict": "hold", "reason": "Mount Thor reports $45 million across seed and Series A financings without specifying either round\u2019s exact amount."}}]
+const el=id=>document.getElementById(id)
+const put=(id,v)=>el(id).textContent=v
+let i=0
+const batches=[[{"company": "Formal", "domain": "formal.ai", "date": "2026-12-08", "url": "https://www.prnewswire.com/news-releases/formal-raises-35-million-series-a-led-by-a16z-to-secure-ai-agents-access-to-enterprise-data-302960681.html", "excerpt": "Formal today announced a $35 million Series A funding round", "hq": "Headquartered in San Francisco, Formal", "location": "San Francisco", "amount": "$35 million", "stage": "Series A", "question": "How are you approaching a coverage review as Formal expands its San Francisco headquarters and opens a New York office?", "note": "Formal announced plans to expand its San Francisco headquarters and open a New York office. The release gives no details about insurance.", "id": "M1", "micro": true, "publisher": "www.prnewswire.com", "us": true, "opener": "Congratulations on announcing your $35 million Series A round.", "review": {"id": "M1", "verdict": "hold", "reason": "Formal\u2019s issuer release confirms the $35 million Series A, but the question assumes a coverage review and treats planned office expansion as underway."}}, {"company": "Zipher", "domain": "zipher.ai", "date": "2026-11-24", "url": "https://www.businesswire.com/news/home/20261124091381/en/Zipher-Raises-%2453M-to-Rebuild-Data-Infrastructure-for-Agents-by-Agents", "excerpt": "\u2026raised $53 million across its seed and Series A rounds", "hq": "Zipher is headquartered in New York", "location": "New York", "amount": "$53 million", "stage": "Combined", "question": "How does Zipher approach reviewing coverage across its New York headquarters and Tel Aviv office?", "note": "Hold: $53 million is combined seed and Series A funding; the Series A amount is not separately stated. The November 24 announcement provides a timely funding context.", "id": "M2", "micro": true, "publisher": "www.businesswire.com", "us": true, "opener": "I saw your recent funding announcement.", "block": "Combined seed and Series A amount. Verify the individual round before outreach.", "review": {"id": "M2", "verdict": "hold", "reason": "The $53 million combines seed and Series A funding without individual amounts. The question also assumes an existing coverage review process."}}, {"company": "Mount Thor", "domain": "mountthor.com", "date": "2026-11-12", "url": "https://www.businesswire.com/news/home/20261112125652/en/Mount-Thor-Raises-%2445-Million-to-Build-Cloud-Infrastructure-for-Agentic-AI-on-Apple-Hardware", "excerpt": "\u2026raised $45 million in equity capital across Seed and Series A financings", "hq": "Mount Thor is headquartered in San Francisco.", "location": "San Francisco", "amount": "$45 million", "stage": "Combined", "question": "How are you approaching a coverage review as Mount Thor builds out its Apple hardware infrastructure?", "note": "Hold: $45 million is combined Seed and Series A equity funding; the Series A amount is not separately stated. The November 12 announcement also mentions non-dilutive capital for hardware purchases.", "id": "M3", "micro": true, "publisher": "www.businesswire.com", "us": true, "opener": "I saw your recent funding announcement.", "block": "Combined seed and Series A amount. Verify the individual round before outreach.", "review": {"id": "M3", "verdict": "hold", "reason": "The $45 million combines seed and Series A equity without individual amounts. The question also assumes a coverage review is underway."}}],rows.slice()]
+const histories=batches.map(batch=>batch.map(r=>({line:allowed(r)[0],decision:''})))
+let state=histories[1]
+function selectBatch(k){
+ rows.splice(0,rows.length,...batches[k])
+ state=histories[k]
+ el('prior').className=k===0?'primary':''
+ el('revised').className=k===1?'primary':''
+ render()
+}
+el('prior').onclick=()=>selectBatch(0)
+el('revised').onclick=()=>selectBatch(1)
+el('revised').className='primary'
+function reason(j){
+ const r=rows[j]
+ return check(r,r.company,'2026-12-12',state[j].line) || (r.review && (r.review.verdict!=='queue'||state[j].line!==allowed(r)[0])?'Original draft lacks a matching AI pass.':'')
+}
+function status(j){return state[j].decision || (reason(j)?'Held':'In review')}
+function update(){
+ const why=reason(i)
+ const a=rows[i].review
+ put('ai',a?(state[i].line===allowed(rows[i])[0]?'AI review · '+a.verdict+' · '+a.reason:'AI review expired after edit.'):'Local checks only · No live model review')
+ el('list').replaceChildren()
+ rows.forEach((r,j)=>{
+ const b=document.createElement('button');b.className=j===i?'active':''
+ const name=document.createElement('div');name.textContent=r.company
+ const desc=document.createElement('em');desc.textContent=r.mock?'Synthetic test':r.amount+' · '+r.stage
+ name.append(desc);const badge=document.createElement('strong');badge.textContent=status(j)
+ if(reason(j)||status(j)==='Rejected')badge.className='held'
+ b.append(name,badge);b.onclick=()=>{i=j;render()};el('list').append(b)})
+ put('status',status(i));el('status').className=why||status(i)==='Rejected'?'held':''
+ put('reason',why?'Hold · '+why:'✓ Opening matches reviewed evidence '+rows[i].id+'.')
+ el('approve').disabled=!!why||status(i)==='Approved'
+}
+function render(){
+ const r=rows[i]
+ for(const k of ['company','amount','stage','question','excerpt','note'])put(k,r[k])
+ put('location',r.location+' · '+r.domain);put('who',r.company);put('date',friendly(r.date));put('source','Evidence / '+r.id)
+ put('mode',r.micro?'Micro · Exa':r.mock?'Synthetic':'Public replay')
+ if(r.micro){put('excerpt',r.excerpt+' • '+r.hq);put('source','Evidence / '+r.id+' · '+r.date);put('date',r.date?friendly(r.date):'Unknown');el('wrong').disabled=!r.amount}
+ el('link').hidden=!!r.mock||!r.url
+ el('link').href=/^https:\/\//.test(r.url)?r.url:'#';put('link',r.publisher+' ↗')
+ el('line').value=state[i].line;update()
+}
+function edit(value){state[i]={line:value,decision:''};el('line').value=value;update()}
+el('line').oninput=e=>{state[i]={line:e.target.value,decision:''};update()}
+el('wrong').onclick=()=>{const r=rows[i];edit(allowed(r)[0].replace(r.amount,'$'+(Number((parseFloat(r.amount.slice(1).replaceAll(',',''))*10).toFixed(4)))+r.amount.replace(/^[$\d,.]+/,'')))}
+el('over').onclick=()=>edit(allowed(rows[i])[0]+' You still lack insurance coverage.')
+el('restore').onclick=()=>edit(allowed(rows[i])[0])
+el('approve').onclick=()=>{if(!reason(i)){state[i].decision='Approved';update()}}
+el('reject').onclick=()=>{state[i].decision='Rejected';update()}
+el('export').onclick=()=>{
+const data=rows.map((r,j)=>({source:r,decision:status(j),issue:reason(j),draft:['Hi '+r.company+' team,',state[j].line,'Corgi offers insurance for startups. '+r.question,'Best,\nThe Corgi team'].join('\n\n')}))
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='proofreach-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+render()
+</script></html>

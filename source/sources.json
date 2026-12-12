@@ -1,0 +1,34 @@
+[
+  {
+    "id": "F1",
+    "company": "Formal",
+    "domain": "formal.ai",
+    "date": "2026-12-08",
+    "location": "San Francisco, CA",
+    "stage": "Series A",
+    "amount": "$35 million",
+    "publisher": "Formal via PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/formal-raises-35-million-series-a-led-by-a16z-to-secure-ai-agents-access-to-enterprise-data-302960681.html",
+    "excerpt": "Formal today announced a $35 million Series A funding round led by Andreessen Horowitz (a16z)",
+    "hq": "Headquartered in San Francisco, Formal",
+    "note": "Formal also announced plans to expand its headquarters and open a New York office.",
+    "question": "Would it be useful to compare options for your next stage of growth?",
+    "us": true
+  },
+  {
+    "id": "A1",
+    "company": "AuxoAI",
+    "domain": "auxoai.com",
+    "date": "2026-10-20",
+    "location": "San Francisco Bay Area, CA",
+    "stage": "Series A",
+    "amount": "$20.7 million",
+    "publisher": "AuxoAI via PR Newswire",
+    "url": "https://www.prnewswire.com/news-releases/auxoai-raises-20-7m-series-a-to-build-the-forward-deployed-ai-company-302913552.html",
+    "excerpt": "AuxoAI today announced a $20.7 million Series A led by NTTVC",
+    "hq": "Headquartered in the San Francisco Bay Area, AuxoAI",
+    "note": "The announcement describes plans to expand the business. It says nothing about current coverage.",
+    "question": "Would a quick conversation about coverage as you grow be useful?",
+    "us": true
+  }
+]

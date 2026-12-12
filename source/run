@@ -1,0 +1,50 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export PATH="$PATH:$HOME/.local/share/mise/installs/node/lts/bin:$HOME/.local/bin:/opt/homebrew/bin"
+server='mcp_servers.micro.url="https://www.trymicro.io/mcp"'
+approval='mcp_servers.micro.default_tools_approval_mode="prompt"'
+for item in DISCOVER.md fixtures.json preflight.py; do
+  test -s "$item" || { echo "Missing or empty file: $item" >&2; exit 1; }
+done
+if [ -x ../.venv/bin/python ]; then
+  export PATH="$(cd ../.venv/bin && pwd):$PATH"
+fi
+show_demo(){
+  open "$1" 2>/dev/null || open -a "Google Chrome" "$1" 2>/dev/null || printf 'Open this file using Cmd+O in Chrome or Safari: %s\n' "$1"
+}
+case "${1:-check}" in
+  app) exec python3 serve.py ;;
+  ai) python3 ai_review.py && python3 make_demo.py --ai && show_demo "$PWD/local/AI-review.html"; exit ;;
+  demo) python3 make_demo.py && show_demo "$PWD/ProofReach.html"; exit ;;
+  test) python3 make_demo.py && node test.cjs && python3 -m unittest -q test_live; exit ;;
+esac
+command -v codex >/dev/null || { echo "Codex CLI missing. Use the Micro website with DISCOVER.md instead."; exit 1; }
+model="gpt-6.3-astra"
+effort='model_reasoning_effort="medium"'
+case "${1:-check}" in
+  check)
+    python3 -V
+    python3 preflight.py
+    echo "Requested model: $model (medium). Account access requires a live response."
+    codex --version
+    codex login status
+    codex -c "$server" -c "$approval" mcp get micro
+    echo "Local check only. Authorize with ./run login then verify with ./run discover."
+    ;;
+  search|review)
+    mkdir -p local
+    if [ "$1" = search ] && [ ! -f local/exa.json ]; then
+      if [ -e local/order.json ] || [ -e local/pending ]; then
+        echo "Existing order or unresolved attempt. Check Micro activity. No new purchase."
+        exit 1
+      fi
+      codex --model "$model" -c "$effort" -c "$server" -c "$approval" --sandbox workspace-write "$(cat SEARCH.md)"
+    fi
+    python3 retry.py ready
+    python3 live.py && show_demo "$PWD/local/Prospects.html"
+    ;;
+  login) exec codex -c "$server" -c "$approval" mcp login micro ;;
+  discover) exec codex --model "$model" -c "$effort" -c "$server" -c "$approval" --sandbox read-only "$(cat DISCOVER.md)" ;;
+  *) echo "Usage: ./run [app|search|review|demo|test|ai|check|login|discover]" >&2; exit 2 ;;
+esac
